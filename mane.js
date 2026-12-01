@@ -650,58 +650,30 @@ async function loadWeatherLayer(type) {
         const mapEl = document.getElementById('rainMap');
         if (mapEl) mapEl.appendChild(div);
     }
-
-    if (type === 'precipitation') {
-        try {
-            const r = await fetch('https://api.rainviewer.com/public/weather-maps.json');
-            const data = await r.json();
-            const frames = (data.radar && data.radar.past) ? data.radar.past : [];
-            const last = frames.length ? frames[frames.length - 1] : null;
-            if (last && last.path) {
-                const host = data.host || 'https://tilecache.rainviewer.com';
-                const url = host + last.path + '/256/{z}/{x}/{y}/2/1_1.png';
-                currentWeatherLayer = L.tileLayer(url, {
-                    opacity: 0.75,
-                    maxZoom: 12,
-                    zIndex: 10
-                });
-                currentWeatherLayer.addTo(rainMapInstance);
-                addLegend('Осадки (радар)', 'legend-precip', ['слабо', '', 'умеренно', '', 'сильно', '']);
-                return;
-            }
-        } catch (e) {
-            console.warn('RainViewer fail', e);
-        }
-
-        currentWeatherLayer = L.tileLayer(
-            'https://tile.openweathermap.org/map/precipitation_new/{z}/{x}/{y}.png?appid=' + API_KEY,
-            { opacity: 0.75, maxZoom: 12, zIndex: 10 }
-        );
-        currentWeatherLayer.addTo(rainMapInstance);
-        addLegend('Осадки (мм)', 'legend-precip', ['0', '1', '5', '10', '20', '50+']);
-        return;
-    }
-
     const urls = {
-        temperature: 'https://tile.openweathermap.org/map/temp_new/{z}/{x}/{y}.png?appid=' + API_KEY,
-        wind:        'https://tile.openweathermap.org/map/wind_new/{z}/{x}/{y}.png?appid=' + API_KEY,
-        pressure:    'https://tile.openweathermap.org/map/pressure_new/{z}/{x}/{y}.png?appid=' + API_KEY
+        temperature:   'https://tile.openweathermap.org/map/temp_new/{z}/{x}/{y}.png?appid=' + API_KEY,
+        precipitation: 'https://tile.openweathermap.org/map/precipitation_new/{z}/{x}/{y}.png?appid=' + API_KEY,
+        wind:          'https://tile.openweathermap.org/map/wind_new/{z}/{x}/{y}.png?appid=' + API_KEY,
+        pressure:      'https://tile.openweathermap.org/map/pressure_new/{z}/{x}/{y}.png?appid=' + API_KEY
     };
     const legends = {
-        temperature: { title: 'Температура (°C)', cls: 'legend-temp', labels: ['-30°', '-15°', '0°', '15°', '30°', '45°'] },
-        wind:        { title: 'Ветер (м/с)', cls: 'legend-wind', labels: ['0', '5', '10', '15', '20', '30+'] },
-        pressure:    { title: 'Давление (гПа)', cls: 'legend-pressure', labels: ['960', '980', '1000', '1013', '1030', '1050+'] }
+        temperature:   { title: 'Температура (°C)', cls: 'legend-temp',   labels: ['-30°', '-15°', '0°', '15°', '30°', '45°'] },
+        precipitation: { title: 'Осадки (мм)',       cls: 'legend-precip', labels: ['0', '1', '5', '10', '20', '50+'] },
+        wind:          { title: 'Ветер (м/с)',       cls: 'legend-wind',   labels: ['0', '5', '10', '15', '20', '30+'] },
+        pressure:      { title: 'Давление (гПа)',    cls: 'legend-pressure', labels: ['960', '980', '1000', '1013', '1030', '1050+'] }
     };
 
-    currentWeatherLayer = L.tileLayer(urls[type] || urls.temperature, {
-        opacity: 0.72, maxZoom: 12, zIndex: 10
+    const t = type || 'precipitation';
+    currentWeatherLayer = L.tileLayer(urls[t] || urls.precipitation, {
+        opacity: 0.72,
+        maxZoom: 12,
+        zIndex: 10
     });
     currentWeatherLayer.addTo(rainMapInstance);
 
-    const ld = legends[type] || legends.temperature;
+    const ld = legends[t] || legends.precipitation;
     addLegend(ld.title, ld.cls, ld.labels);
 }
-
 function getStatusDot() {
     return state.isDemo ? '<span class="demo-dot"></span>' : '<span class="live-dot"></span>';
 }
