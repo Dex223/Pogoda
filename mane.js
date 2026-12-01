@@ -1,27 +1,29 @@
 const WEATHER_SVG = {
-    0: '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="14" fill="#FFD93D" stroke="#F4A300" stroke-width="2"/><g stroke="#FFD93D" stroke-width="3" stroke-linecap="round"><line x1="32" y1="6" x2="32" y2="12"/><line x1="32" y1="52" x2="32" y2="58"/><line x1="6" y1="32" x2="12" y2="32"/><line x1="52" y1="32" x2="58" y2="32"/><line x1="13.6" y1="13.6" x2="17.8" y2="17.8"/><line x1="46.2" y1="46.2" x2="50.4" y2="50.4"/><line x1="13.6" y1="50.4" x2="17.8" y2="46.2"/><line x1="46.2" y1="17.8" x2="50.4" y2="13.6"/></g></svg>',
-    1: '<svg viewBox="0 0 64 64"><circle cx="22" cy="22" r="10" fill="#FFD93D" stroke="#F4A300" stroke-width="2"/><path d="M20 42 Q20 32 30 32 Q32 24 42 26 Q50 26 50 34 Q56 34 56 42 Z" fill="#E8E2F4" stroke="#6940A2" stroke-width="2"/></svg>',
-    2: '<svg viewBox="0 0 64 64"><circle cx="20" cy="20" r="9" fill="#FFD93D" stroke="#F4A300" stroke-width="2"/><path d="M18 42 Q18 32 28 32 Q30 24 40 26 Q48 26 48 34 Q54 34 54 42 Z" fill="#E8E2F4" stroke="#6940A2" stroke-width="2"/></svg>',
-    3: '<svg viewBox="0 0 64 64"><path d="M14 42 Q14 30 26 30 Q28 20 40 22 Q50 22 50 32 Q58 32 58 42 Z" fill="#E8E2F4" stroke="#6940A2" stroke-width="2"/></svg>',
-    45: '<svg viewBox="0 0 64 64"><path d="M14 32 Q14 22 26 22 Q28 14 40 16 Q50 16 50 26 Q58 26 58 34 Z" fill="#C7B8DD" stroke="#6940A2" stroke-width="2"/><line x1="16" y1="44" x2="30" y2="44" stroke="#6940A2" stroke-width="2" stroke-linecap="round"/><line x1="22" y1="50" x2="42" y2="50" stroke="#6940A2" stroke-width="2" stroke-linecap="round"/><line x1="18" y1="56" x2="36" y2="56" stroke="#6940A2" stroke-width="2" stroke-linecap="round"/></svg>',
-    48: '<svg viewBox="0 0 64 64"><path d="M14 32 Q14 22 26 22 Q28 14 40 16 Q50 16 50 26 Q58 26 58 34 Z" fill="#C7B8DD" stroke="#6940A2" stroke-width="2"/><g stroke="#527EBA" stroke-width="2" stroke-linecap="round"><path d="M16 44 Q20 42 24 44 Q28 46 32 44"/><path d="M22 50 Q26 48 30 50 Q34 52 38 50"/><path d="M28 56 Q32 54 36 56 Q40 58 44 56"/></g></svg>',
-    61: '<svg viewBox="0 0 64 64"><path d="M14 30 Q14 20 26 20 Q28 12 40 14 Q50 14 50 24 Q58 24 58 32 Z" fill="#E8E2F4" stroke="#6940A2" stroke-width="2"/><line x1="22" y1="42" x2="20" y2="50" stroke="#527EBA" stroke-width="2" stroke-linecap="round"/><line x1="34" y1="44" x2="32" y2="54" stroke="#527EBA" stroke-width="2" stroke-linecap="round"/><line x1="44" y1="42" x2="42" y2="50" stroke="#527EBA" stroke-width="2" stroke-linecap="round"/></svg>',
-    63: '<svg viewBox="0 0 64 64"><path d="M14 30 Q14 20 26 20 Q28 12 40 14 Q50 14 50 24 Q58 24 58 32 Z" fill="#E8E2F4" stroke="#6940A2" stroke-width="2"/><line x1="20" y1="42" x2="18" y2="52" stroke="#527EBA" stroke-width="2.5" stroke-linecap="round"/><line x1="32" y1="44" x2="30" y2="56" stroke="#527EBA" stroke-width="2.5" stroke-linecap="round"/><line x1="44" y1="42" x2="42" y2="52" stroke="#527EBA" stroke-width="2.5" stroke-linecap="round"/></svg>',
-    65: '<svg viewBox="0 0 64 64"><path d="M14 28 Q14 18 26 18 Q28 10 40 12 Q50 12 50 22 Q58 22 58 30 Z" fill="#C7B8DD" stroke="#6940A2" stroke-width="2"/><line x1="18" y1="40" x2="16" y2="52" stroke="#527EBA" stroke-width="3" stroke-linecap="round"/><line x1="30" y1="42" x2="28" y2="56" stroke="#527EBA" stroke-width="3" stroke-linecap="round"/><line x1="42" y1="40" x2="40" y2="52" stroke="#527EBA" stroke-width="3" stroke-linecap="round"/></svg>',
-    71: '<svg viewBox="0 0 64 64"><path d="M14 30 Q14 20 26 20 Q28 12 40 14 Q50 14 50 24 Q58 24 58 32 Z" fill="#E8E2F4" stroke="#6940A2" stroke-width="2"/><text x="22" y="48" font-size="14" fill="#527EBA">❄</text><text x="36" y="54" font-size="12" fill="#527EBA">❄</text></svg>',
-    80: '<svg viewBox="0 0 64 64"><path d="M14 30 Q14 20 26 20 Q28 12 40 14 Q50 14 50 24 Q58 24 58 32 Z" fill="#E8E2F4" stroke="#6940A2" stroke-width="2"/><line x1="22" y1="42" x2="20" y2="48" stroke="#527EBA" stroke-width="2" stroke-linecap="round"/><line x1="34" y1="44" x2="32" y2="50" stroke="#527EBA" stroke-width="2" stroke-linecap="round"/><line x1="44" y1="42" x2="42" y2="48" stroke="#527EBA" stroke-width="2" stroke-linecap="round"/></svg>',
-    81: '<svg viewBox="0 0 64 64"><path d="M14 30 Q14 20 26 20 Q28 12 40 14 Q50 14 50 24 Q58 24 58 32 Z" fill="#E8E2F4" stroke="#6940A2" stroke-width="2"/><line x1="20" y1="42" x2="18" y2="50" stroke="#527EBA" stroke-width="2.5" stroke-linecap="round"/><line x1="32" y1="44" x2="30" y2="54" stroke="#527EBA" stroke-width="2.5" stroke-linecap="round"/><line x1="44" y1="42" x2="42" y2="50" stroke="#527EBA" stroke-width="2.5" stroke-linecap="round"/></svg>',
-    85: '<svg viewBox="0 0 64 64"><path d="M14 30 Q14 20 26 20 Q28 12 40 14 Q50 14 50 24 Q58 24 58 32 Z" fill="#E8E2F4" stroke="#6940A2" stroke-width="2"/><text x="22" y="48" font-size="14" fill="#527EBA">❄</text><text x="36" y="54" font-size="12" fill="#527EBA">❄</text></svg>',
-    95: '<svg viewBox="0 0 64 64"><path d="M14 28 Q14 18 26 18 Q28 10 40 12 Q50 12 50 22 Q58 22 58 30 Z" fill="#6940A2" stroke="#29213A" stroke-width="2"/><path d="M30 32 L24 46 L32 46 L28 58 L40 42 L32 42 L36 32 Z" fill="#FFD93D" stroke="#F4A300" stroke-width="1.5"/></svg>',
-    96: '<svg viewBox="0 0 64 64"><path d="M14 28 Q14 18 26 18 Q28 10 40 12 Q50 12 50 22 Q58 22 58 30 Z" fill="#6940A2" stroke="#29213A" stroke-width="2"/><path d="M30 32 L24 46 L32 46 L28 58 L40 42 L32 42 L36 32 Z" fill="#FFD93D" stroke="#F4A300" stroke-width="1.5"/><circle cx="48" cy="50" r="4" fill="#527EBA"/></svg>',
-    wind: '<svg viewBox="0 0 64 64"><path d="M8 24h30a7 7 0 1 0-7-7" fill="none" stroke="#527EBA" stroke-width="4" stroke-linecap="round"/><path d="M8 38h38a7 7 0 1 1-7 7" fill="none" stroke="#6940A2" stroke-width="4" stroke-linecap="round"/><path d="M8 31h20" stroke="#527EBA" stroke-width="4" stroke-linecap="round"/></svg>'
+    0: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>',
+    1: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="3.2"/><path d="M8 16a4.5 4.5 0 0 1 8.5-2A3 3 0 0 1 17.5 20H9a3 3 0 0 1-1-5.9"/></svg>',
+    2: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16a4.5 4.5 0 0 1 8.5-2A3 3 0 0 1 16.5 20H8a3 3 0 0 1-1-5.9"/><circle cx="9" cy="9" r="2.5"/></svg>',
+    3: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16a5 5 0 0 1 9.5-2.2A3.5 3.5 0 0 1 16.5 21H7a3.5 3.5 0 0 1-1-6.85"/></svg>',
+    45: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14.5a4.5 4.5 0 0 1 8.5-2A3 3 0 0 1 15.5 18H7a3 3 0 0 1-1-5.85"/><path d="M5 20h6M7 22h8"/></svg>',
+    48: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14.5a4.5 4.5 0 0 1 8.5-2A3 3 0 0 1 15.5 18H7a3 3 0 0 1-1-5.85"/><path d="M6 20c1 .8 2 .8 3 0s2-.8 3 0"/></svg>',
+    61: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13.5a4.5 4.5 0 0 1 8.5-2A3 3 0 0 1 15.5 17H7a3 3 0 0 1-1-5.85"/><path d="M9 18.5v3M12 18v3.5M15 18.5v3"/></svg>',
+    63: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13a4.5 4.5 0 0 1 8.5-2A3 3 0 0 1 15.5 16.5H7a3 3 0 0 1-1-5.85"/><path d="M8 18v3.5M12 17.5v4M16 18v3.5"/></svg>',
+    65: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5a4.5 4.5 0 0 1 8.5-2A3 3 0 0 1 15.5 16H7a3 3 0 0 1-1-5.85"/><path d="M8 17.5v4M12 17v4.5M16 17.5v4"/></svg>',
+    71: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13.5a4.5 4.5 0 0 1 8.5-2A3 3 0 0 1 15.5 17H7a3 3 0 0 1-1-5.85"/><path d="M9 19.5l.5-1.5.5 1.5-.5 1.5zm5-1l.5-1.5.5 1.5-.5 1.5z"/></svg>',
+    73: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13a4.5 4.5 0 0 1 8.5-2A3 3 0 0 1 15.5 16.5H7a3 3 0 0 1-1-5.85"/><path d="M8.5 18.5l.5-1.5.5 1.5-.5 1.5zm4-1l.5-1.5.5 1.5-.5 1.5zm-2 2.5l.4-1.2.4 1.2-.4 1.2z"/></svg>',
+    75: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5a4.5 4.5 0 0 1 8.5-2A3 3 0 0 1 15.5 16H7a3 3 0 0 1-1-5.85"/><path d="M8 18l.5-1.6.5 1.6-.5 1.6zm5-.5l.5-1.6.5 1.6-.5 1.6zm-2.5 2l.4-1.3.4 1.3-.4 1.3z"/></svg>',
+    80: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13.5a4.5 4.5 0 0 1 8.5-2A3 3 0 0 1 15.5 17H7a3 3 0 0 1-1-5.85"/><path d="M9 18.5l-1 2.5M12 18l-1 3M15 18.5l-1 2.5"/></svg>',
+    81: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13a4.5 4.5 0 0 1 8.5-2A3 3 0 0 1 15.5 16.5H7a3 3 0 0 1-1-5.85"/><path d="M8 18l-1.2 3M12 17.5l-1.2 3.5M16 18l-1.2 3"/></svg>',
+    85: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13.5a4.5 4.5 0 0 1 8.5-2A3 3 0 0 1 15.5 17H7a3 3 0 0 1-1-5.85"/><path d="M9 19.5l.5-1.5.5 1.5-.5 1.5zm5-1l.5-1.5.5 1.5-.5 1.5z"/></svg>',
+    95: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5a4.5 4.5 0 0 1 8.5-2A3 3 0 0 1 15.5 16H7a3 3 0 0 1-1-5.85"/><path d="M13 14l-2 4h2.5L11.5 22"/></svg>',
+    96: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5a4.5 4.5 0 0 1 8.5-2A3 3 0 0 1 15.5 16H7a3 3 0 0 1-1-5.85"/><path d="M13 14l-2 4h2.5L11.5 22"/><circle cx="17" cy="19" r="1.2"/></svg>'
 };
 
 function weatherSvg(code) {
     if (WEATHER_SVG[code]) return WEATHER_SVG[code];
     if (code <= 3) return WEATHER_SVG[3];
     if (code === 48) return WEATHER_SVG[48];
-    if (code >= 51 && code <= 67) return WEATHER_SVG[63];
+    if (code >= 51 && code <= 55) return WEATHER_SVG[61];
+    if (code >= 56 && code <= 67) return WEATHER_SVG[63];
     if (code >= 71 && code <= 77) return WEATHER_SVG[71];
     if (code >= 80 && code <= 82) return WEATHER_SVG[81];
     if (code >= 85 && code <= 86) return WEATHER_SVG[85];
@@ -32,25 +34,27 @@ function weatherSvg(code) {
 function getMockWeather() {
     const now = new Date();
     const hourlyTimes = [], hourlyTemps = [], hourlyCodes = [], hourlyVis = [];
-    for (let i = 0; i < 24; i++) {
+    for (let i = 0; i < 48; i++) {
         const t = new Date(now.getTime() + i * 3600000);
-        hourlyTimes.push(t.toISOString().slice(0, 13) + ':00');
-        hourlyTemps.push(8 + Math.floor(Math.random() * 8));
-        hourlyCodes.push([0, 1, 2, 3, 61, 63][i % 6]);
-        hourlyVis.push(10000);
+        const pad = n => String(n).padStart(2, '0');
+        hourlyTimes.push(t.getFullYear() + '-' + pad(t.getMonth()+1) + '-' + pad(t.getDate()) + 'T' + pad(t.getHours()) + ':00');
+        hourlyTemps.push(Math.round(-3 + Math.random() * 5));
+        hourlyCodes.push([3, 3, 2, 61, 71, 3][i % 6]);
+        hourlyVis.push(8000 + Math.floor(Math.random() * 5000));
     }
     const dailyTimes = [], dailyMax = [], dailyMin = [], dailyCodes = [], dailyPrecip = [], dailyWind = [];
     for (let i = 0; i < 7; i++) {
         const d = new Date(now.getTime() + i * 86400000);
-        dailyTimes.push(d.toISOString().slice(0, 10));
-        dailyMax.push(12 + Math.floor(Math.random() * 6));
-        dailyMin.push(4 + Math.floor(Math.random() * 5));
-        dailyCodes.push([0, 1, 2, 3, 61, 63, 71][i % 7]);
-        dailyPrecip.push(Math.floor(Math.random() * 60));
-        dailyWind.push(2 + Math.floor(Math.random() * 6));
+        const pad = n => String(n).padStart(2, '0');
+        dailyTimes.push(d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()));
+        dailyMax.push(Math.round(-1 + Math.random() * 5));
+        dailyMin.push(Math.round(-6 + Math.random() * 3));
+        dailyCodes.push([3, 71, 3, 61, 3, 45, 2][i % 7]);
+        dailyPrecip.push(Math.floor(Math.random() * 80));
+        dailyWind.push(3 + Math.floor(Math.random() * 5));
     }
     return {
-        current: { time: now.toISOString().slice(0, 13) + ':00', temperature_2m: 11, relative_humidity_2m: 68, apparent_temperature: 9, weather_code: 3, wind_speed_10m: 4 },
+        current: { time: hourlyTimes[0], temperature_2m: -3, relative_humidity_2m: 84, apparent_temperature: -8, weather_code: 3, wind_speed_10m: 4 },
         hourly: { time: hourlyTimes, temperature_2m: hourlyTemps, weather_code: hourlyCodes, visibility: hourlyVis },
         daily: { time: dailyTimes, temperature_2m_max: dailyMax, temperature_2m_min: dailyMin, weather_code: dailyCodes, precipitation_probability_max: dailyPrecip, wind_speed_10m_max: dailyWind }
     };
@@ -64,8 +68,10 @@ const state = {
     error: null,
     lastUpdate: null,
     isDemo: false,
-    apiSource: 'неизвестно',
-    tab: 'today'
+    apiSource: '—',
+    tab: 'today',
+    expandedDay: null,
+    searchOpen: false
 };
 
 const CACHE_KEY = 'weather_cache';
@@ -76,209 +82,162 @@ function getCachedWeather() {
         const cached = localStorage.getItem(CACHE_KEY);
         if (!cached) return null;
         const { data, timestamp } = JSON.parse(cached);
-        if (Date.now() - timestamp < CACHE_DURATION) {
-            console.log('[CACHE] Используем кэш, возраст:', Math.round((Date.now() - timestamp) / 1000), 'сек');
-            return data;
-        }
+        if (Date.now() - timestamp < CACHE_DURATION) return data;
     } catch (e) {}
     return null;
 }
-
 function setCachedWeather(data) {
-    try {
-        localStorage.setItem(CACHE_KEY, JSON.stringify({ data, timestamp: Date.now() }));
-        console.log('[CACHE] Сохранено в кэш');
-    } catch (e) {}
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ data, timestamp: Date.now() })); } catch (e) {}
 }
 
 function fetchWithTimeout(url, timeoutMs) {
     return new Promise((resolve, reject) => {
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => {
-            controller.abort();
-            reject(new Error('Таймаут ' + timeoutMs + 'мс'));
-        }, timeoutMs);
+        const timeoutId = setTimeout(() => { controller.abort(); reject(new Error('Таймаут ' + timeoutMs + 'мс')); }, timeoutMs);
         fetch(url, { signal: controller.signal })
-            .then(response => {
-                clearTimeout(timeoutId);
-                if (!response.ok) {
-                    reject(new Error('HTTP ' + response.status));
-                } else {
-                    resolve(response);
-                }
-            })
-            .catch(err => {
-                clearTimeout(timeoutId);
-                reject(err);
-            });
+            .then(r => { clearTimeout(timeoutId); if (!r.ok) reject(new Error('HTTP ' + r.status)); else resolve(r); })
+            .catch(err => { clearTimeout(timeoutId); reject(err); });
     });
 }
 
-async function getCityByIP() {
-    const cachedGeo = localStorage.getItem('geo_cache');
-    if (cachedGeo) {
-        try {
-            const { data, timestamp } = JSON.parse(cachedGeo);
-            if (Date.now() - timestamp < 24 * 60 * 60 * 1000) {
-                console.log('[GEO] Из кэша:', data.name);
-                return data;
-            }
-        } catch (e) {}
-    }
-    const browserGeo = await new Promise((resolve) => {
-        if (!navigator.geolocation) {
-            resolve(null);
-            return;
+async function reverseGeocode(lat, lon) {
+    try {
+        const r = await fetchWithTimeout(
+            `https://geocoding-api.open-meteo.com/v1/reverse?latitude=${lat}&longitude=${lon}&language=ru&count=5`, 6000
+        );
+        const data = await r.json();
+        const results = data.results || [];
+        const preferred = results.find(x => x.feature_code && ['PPLA','PPLA2','PPLA3','PPLC','PPL'].includes(x.feature_code))
+            || results[0];
+        if (preferred) {
+            return {
+                name: preferred.name,
+                country: preferred.country || '',
+                lat: preferred.latitude || lat,
+                lon: preferred.longitude || lon
+            };
         }
+    } catch (e) {}
+    try {
+        const r = await fetchWithTimeout(
+            `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json&accept-language=ru&zoom=10`, 6000
+        );
+        const data = await r.json();
+        const a = data.address || {};
+        const name = a.city || a.town || a.municipality || a.village || a.county || data.name;
+        if (name) {
+            return {
+                name,
+                country: a.country || '',
+                lat: parseFloat(data.lat) || lat,
+                lon: parseFloat(data.lon) || lon
+            };
+        }
+    } catch (e) {}
+    return { name: 'Моё местоположение', country: '', lat, lon };
+}
+
+async function getCityByIP() {
+    const browserGeo = await new Promise((resolve) => {
+        if (!navigator.geolocation) { resolve(null); return; }
         navigator.geolocation.getCurrentPosition(
-            (pos) => {
-                const cityData = {
-                    name: 'Моё местоположение',
-                    country: '',
-                    lat: pos.coords.latitude,
-                    lon: pos.coords.longitude
-                };
-                console.log('[GEO] Координаты из браузера:', cityData.lat, cityData.lon);
-                resolve(cityData);
-            },
-            (err) => {
-                console.warn('[GEO] Геолокация браузера не сработала:', err.message);
-                resolve(null);
-            },
-            { timeout: 6000, maximumAge: 300000 }
+            (pos) => resolve({ lat: pos.coords.latitude, lon: pos.coords.longitude }),
+            () => resolve(null),
+            { timeout: 10000, maximumAge: 60000, enableHighAccuracy: true }
         );
     });
 
     if (browserGeo) {
+        const city = await reverseGeocode(browserGeo.lat, browserGeo.lon);
+        try { localStorage.setItem('geo_cache', JSON.stringify({ data: city, timestamp: Date.now() })); } catch (e) {}
+        return city;
+    }
+    const cachedGeo = localStorage.getItem('geo_cache');
+    if (cachedGeo) {
         try {
-            localStorage.setItem('geo_cache', JSON.stringify({ data: browserGeo, timestamp: Date.now() }));
+            const { data, timestamp } = JSON.parse(cachedGeo);
+            if (Date.now() - timestamp < 6 * 60 * 60 * 1000) return data;
         } catch (e) {}
-        return browserGeo;
     }
-    try {
-        console.log('[GEO] Пробуем ipwho.is...');
-        const response = await fetchWithTimeout('https://ipwho.is/', 6000);
-        const data = await response.json();
-
-        if (data && data.success !== false && data.latitude && data.longitude) {
-            const cityData = {
-                name: data.city || data.region || 'Моё местоположение',
-                country: data.country || '',
-                lat: data.latitude,
-                lon: data.longitude
-            };
-            console.log('[GEO] Определено через ipwho.is:', cityData.name, cityData.lat, cityData.lon);
-            try {
-                localStorage.setItem('geo_cache', JSON.stringify({ data: cityData, timestamp: Date.now() }));
-            } catch (e) {}
-            return cityData;
-        }
-    } catch (e) {
-        console.warn('[GEO] ipwho.is не сработал:', e.message);
+    const services = [
+        { url: 'https://ipapi.co/json/', parse: d => d.latitude && !d.error ? { lat: d.latitude, lon: d.longitude } : null },
+        { url: 'https://ipwho.is/', parse: d => d.success !== false && d.latitude ? { lat: d.latitude, lon: d.longitude } : null },
+        { url: 'https://get.geojs.io/v1/ip/geo.json', parse: d => d.latitude ? { lat: parseFloat(d.latitude), lon: parseFloat(d.longitude) } : null },
+        { url: 'https://ipinfo.io/json', parse: d => { if (!d.loc) return null; const [lat, lon] = d.loc.split(',').map(Number); return { lat, lon }; } }
+    ];
+    for (const svc of services) {
+        try {
+            const r = await fetchWithTimeout(svc.url, 5000);
+            const data = await r.json();
+            const coords = svc.parse(data);
+            if (coords) {
+                const city = await reverseGeocode(coords.lat, coords.lon);
+                try { localStorage.setItem('geo_cache', JSON.stringify({ data: city, timestamp: Date.now() })); } catch (e) {}
+                return city;
+            }
+        } catch (e) {}
     }
-    try {
-        console.log('[GEO] Пробуем geojs.io...');
-        const response = await fetchWithTimeout('https://get.geojs.io/v1/ip/geo.json', 5000);
-        const data = await response.json();
-
-        if (data && data.latitude && data.longitude) {
-            const cityData = {
-                name: data.city || data.region || 'Моё местоположение',
-                country: data.country || '',
-                lat: parseFloat(data.latitude),
-                lon: parseFloat(data.longitude)
-            };
-            console.log('[GEO] Определено через geojs.io:', cityData.name, cityData.lat, cityData.lon);
-            try {
-                localStorage.setItem('geo_cache', JSON.stringify({ data: cityData, timestamp: Date.now() }));
-            } catch (e) {}
-            return cityData;
-        }
-    } catch (e) {
-        console.warn('[GEO] geojs.io не сработал:', e.message);
-    }
-    try {
-        console.log('[GEO] Пробуем ipapi.co через другой путь...');
-        const response = await fetchWithTimeout('https://ipapi.co/json/', 4000);
-        const data = await response.json();
-        if (data && data.latitude && data.longitude && !data.error) {
-            const cityData = {
-                name: data.city || data.region || 'Моё местоположение',
-                country: data.country_name || data.country || '',
-                lat: data.latitude,
-                lon: data.longitude
-            };
-            console.log('[GEO] ipapi.co сработал:', cityData.name);
-            try {
-                localStorage.setItem('geo_cache', JSON.stringify({ data: cityData, timestamp: Date.now() }));
-            } catch (e) {}
-            return cityData;
-        }
-    } catch (e) {
-        console.warn('[GEO] ipapi.co снова не сработал:', e.message);
-    }
-
-    console.warn('[GEO] Не удалось определить местоположение ни одним способом');
     return null;
 }
 
 async function fetchOpenMeteo(lat, lon, attempt = 1) {
-    if (typeof lat !== 'number' || typeof lon !== 'number' || isNaN(lat) || isNaN(lon)) {
-        throw new Error('Некорректные координаты: ' + lat + ',' + lon);
-    }
+    if (typeof lat !== 'number' || isNaN(lat)) throw new Error('Некорректные координаты');
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code,visibility&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=auto&forecast_days=7&wind_speed_unit=ms`;
     try {
-        console.log(`[API] Open-Meteo попытка ${attempt}...`);
         const response = await fetchWithTimeout(url, 15000);
         const data = await response.json();
-        if (!data.current || !data.daily) {
-            throw new Error('Пустой ответ от API');
-        }
-        console.log('[API] Open-Meteo успех!');
+        if (!data.current || !data.daily) throw new Error('Пустой ответ');
         return { data, source: 'Open-Meteo' };
     } catch (e) {
-        console.warn(`[API] Open-Meteo ошибка (попытка ${attempt}):`, e.message);
-        if (attempt < 2) {
-            console.log('[API] Повторная попытка через 1 сек...');
-            await new Promise(r => setTimeout(r, 1000));
-            return fetchOpenMeteo(lat, lon, attempt + 1);
-        }
+        if (attempt < 2) { await new Promise(r => setTimeout(r, 1000)); return fetchOpenMeteo(lat, lon, attempt + 1); }
         throw e;
     }
+}
+
+function mapWttrCode(code) {
+    const c = parseInt(code);
+    if (c === 113) return 0;
+    if (c === 116) return 1;
+    if (c === 119 || c === 122) return 3;
+    if (c === 143 || c === 248 || c === 260) return 45;
+    if (c >= 176 && c <= 266) return 61;
+    if (c >= 281 && c <= 314) return 66;
+    if (c >= 317 && c <= 350) return 71;
+    if (c >= 353 && c <= 359) return 80;
+    if (c >= 362 && c <= 377) return 85;
+    if (c >= 386) return 95;
+    return 3;
 }
 
 async function fetchWttrIn(cityName, attempt = 1) {
     const url = `https://wttr.in/${encodeURIComponent(cityName)}?format=j1&lang=ru`;
     try {
-        console.log(`[API] wttr.in попытка ${attempt} для ${cityName}...`);
         const response = await fetchWithTimeout(url, 10000);
         const data = await response.json();
-        if (!data.current_condition || !data.current_condition[0]) {
-            throw new Error('Пустой ответ от wttr.in');
-        }
+        if (!data.current_condition?.[0]) throw new Error('Пустой wttr.in');
         const current = data.current_condition[0];
         const weatherCode = mapWttrCode(current.weatherCode);
         const hourlyTimes = [], hourlyTemps = [], hourlyCodes = [], hourlyVis = [];
-        if (data.weather && data.weather[0] && data.weather[0].hourly) {
-            data.weather[0].hourly.forEach(h => {
-                hourlyTimes.push(h.time.padStart(4, '0'));
-                hourlyTemps.push(parseInt(h.tempC));
-                hourlyCodes.push(mapWttrCode(h.weatherCode));
-                hourlyVis.push(parseInt(h.visibility) * 1000);
+        if (data.weather) {
+            data.weather.forEach(day => {
+                (day.hourly || []).forEach(h => {
+                    const hour = String(Math.floor(parseInt(h.time) / 100)).padStart(2, '0');
+                    hourlyTimes.push(day.date + 'T' + hour + ':00');
+                    hourlyTemps.push(parseInt(h.tempC));
+                    hourlyCodes.push(mapWttrCode(h.weatherCode));
+                    hourlyVis.push((parseInt(h.visibility) || 10) * 1000);
+                });
             });
         }
         const dailyTimes = [], dailyMax = [], dailyMin = [], dailyCodes = [], dailyPrecip = [], dailyWind = [];
-        if (data.weather) {
-            data.weather.forEach(day => {
-                dailyTimes.push(day.date);
-                dailyMax.push(parseInt(day.maxtempC));
-                dailyMin.push(parseInt(day.mintempC));
-                dailyCodes.push(mapWttrCode(day.hourly[4]?.weatherCode));
-                dailyPrecip.push(parseInt(day.hourly[4]?.chanceofrain) || 0);
-                dailyWind.push(parseInt(day.maxwindKmph) / 3.6);
-            });
-        }
-        console.log('[API] wttr.in успех!');
+        (data.weather || []).forEach(day => {
+            dailyTimes.push(day.date);
+            dailyMax.push(parseInt(day.maxtempC));
+            dailyMin.push(parseInt(day.mintempC));
+            dailyCodes.push(mapWttrCode(day.hourly?.[4]?.weatherCode || day.hourly?.[0]?.weatherCode));
+            dailyPrecip.push(parseInt(day.hourly?.[4]?.chanceofrain) || 0);
+            dailyWind.push((parseInt(day.maxwindKmph) || 0) / 3.6);
+        });
         return {
             data: {
                 current: {
@@ -296,162 +255,28 @@ async function fetchWttrIn(cityName, attempt = 1) {
                     visibility: hourlyVis.length ? hourlyVis : [10000]
                 },
                 daily: {
-                    time: dailyTimes.length ? dailyTimes : [new Date().toISOString().slice(0, 10)],
-                    temperature_2m_max: dailyMax.length ? dailyMax : [parseInt(current.temp_C)],
-                    temperature_2m_min: dailyMin.length ? dailyMin : [parseInt(current.temp_C) - 3],
-                    weather_code: dailyCodes.length ? dailyCodes : [weatherCode],
-                    precipitation_probability_max: dailyPrecip.length ? dailyPrecip : [0],
-                    wind_speed_10m_max: dailyWind.length ? dailyWind : [parseInt(current.windspeedKmph) / 3.6]
+                    time: dailyTimes, temperature_2m_max: dailyMax, temperature_2m_min: dailyMin,
+                    weather_code: dailyCodes, precipitation_probability_max: dailyPrecip, wind_speed_10m_max: dailyWind
                 }
             },
             source: 'wttr.in'
         };
     } catch (e) {
-        console.warn(`[API] wttr.in ошибка (попытка ${attempt}):`, e.message);
-        if (attempt < 2) {
-            await new Promise(r => setTimeout(r, 1000));
-            return fetchWttrIn(cityName, attempt + 1);
-        }
+        if (attempt < 2) { await new Promise(r => setTimeout(r, 800)); return fetchWttrIn(cityName, attempt + 1); }
         throw e;
     }
-}
-
-async function fetchOpenWeather(lat, lon, attempt = 1) {
-    const API_KEY = 'c1b63715d2e89b52206b332f25ffa38e';
-    const url = `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric&lang=ru`;
-    try {
-        console.log(`[API] OpenWeatherMap попытка ${attempt}...`);
-        const response = await fetchWithTimeout(url, 10000);
-        const data = await response.json();
-        if (!data.list || !data.list.length) {
-            throw new Error('Пустой ответ от OpenWeatherMap');
-        }
-        const now = data.list[0];
-        const weatherCode = mapOpenWeatherCode(now.weather[0]?.id);
-        const current = {
-            time: new Date().toISOString().slice(0, 13) + ':00',
-            temperature_2m: now.main.temp,
-            relative_humidity_2m: now.main.humidity,
-            apparent_temperature: now.main.feels_like,
-            weather_code: weatherCode,
-            wind_speed_10m: now.wind?.speed || 0
-        };
-        const hourlyTimes = [], hourlyTemps = [], hourlyCodes = [], hourlyVis = [];
-        data.list.slice(0, 8).forEach(item => {
-            hourlyTimes.push(item.dt_txt.replace(' ', 'T').slice(0, 16));
-            hourlyTemps.push(item.main.temp);
-            hourlyCodes.push(mapOpenWeatherCode(item.weather[0]?.id));
-            hourlyVis.push((item.visibility || 10000));
-        });
-        const daysMap = {};
-        data.list.forEach(item => {
-            const day = item.dt_txt.slice(0, 10);
-            if (!daysMap[day]) {
-                daysMap[day] = { temps: [], codes: [], precip: 0, wind: [] };
-            }
-            daysMap[day].temps.push(item.main.temp);
-            daysMap[day].codes.push(mapOpenWeatherCode(item.weather[0]?.id));
-            daysMap[day].wind.push(item.wind?.speed || 0);
-            if (item.pop) daysMap[day].precip = Math.max(daysMap[day].precip, item.pop * 100);
-        });
-        const dailyTimes = [], dailyMax = [], dailyMin = [], dailyCodes = [], dailyPrecip = [], dailyWind = [];
-        Object.keys(daysMap).slice(0, 7).forEach(day => {
-            const d = daysMap[day];
-            dailyTimes.push(day);
-            dailyMax.push(Math.max(...d.temps));
-            dailyMin.push(Math.min(...d.temps));
-            dailyCodes.push(d.codes[Math.floor(d.codes.length / 2)] || 3);
-            dailyPrecip.push(Math.round(d.precip));
-            dailyWind.push(Math.max(...d.wind));
-        });
-        console.log('[API] OpenWeatherMap успех!');
-        return {
-            data: {
-                current,
-                hourly: { time: hourlyTimes, temperature_2m: hourlyTemps, weather_code: hourlyCodes, visibility: hourlyVis },
-                daily: { time: dailyTimes, temperature_2m_max: dailyMax, temperature_2m_min: dailyMin, weather_code: dailyCodes, precipitation_probability_max: dailyPrecip, wind_speed_10m_max: dailyWind }
-            },
-            source: 'OpenWeatherMap'
-        };
-    } catch (e) {
-        console.warn(`[API] OpenWeatherMap ошибка (попытка ${attempt}):`, e.message);
-        if (attempt < 2) {
-            await new Promise(r => setTimeout(r, 1000));
-            return fetchOpenWeather(lat, lon, attempt + 1);
-        }
-        throw e;
-    }
-}
-
-function mapOpenWeatherCode(id) {
-    if (!id) return 3;
-    if (id === 800) return 0;
-    if (id === 801) return 1;
-    if (id === 802) return 2;
-    if (id >= 803) return 3;
-    if (id >= 700 && id < 800) return 45;
-    if (id >= 600 && id < 700) return 71;
-    if (id >= 500 && id < 600) return 63;
-    if (id >= 300 && id < 400) return 61;
-    if (id >= 200 && id < 300) return 95;
-    return 3;
-}
-
-function mapWttrCode(code) {
-    code = parseInt(code) || 3;
-   
-    if (code === 113) return 0;          // Clear/Sunny
-    if (code === 116) return 1;          // Partly cloudy
-    if (code === 119) return 2;          // Cloudy
-    if (code === 122) return 3;          // Overcast
-    if (code === 143 || code === 248 || code === 260) return 45; // Mist / Fog
-    if (code === 176 || code === 263 || code === 266 || code === 293 || code === 296) return 61; // Light rain / drizzle / patchy
-    if (code === 299 || code === 302 || code === 353) return 63; // Moderate rain / showers
-    if (code === 305 || code === 308 || code === 356 || code === 359) return 65; // Heavy rain
-    if (code === 179 || code === 227 || code === 323 || code === 326 || code === 368) return 71; // Light snow
-    if (code === 230 || code === 329 || code === 332 || code === 335 || code === 338 || code === 371) return 75; // Heavy snow (use 71 svg)
-    if (code === 182 || code === 185 || code === 281 || code === 284 || code === 311 || code === 314 || code === 317 || code === 320 || code === 350 || code === 362 || code === 365 || code === 374 || code === 377) return 66; // Sleet / freezing (approx rain)
-    if (code === 200 || code === 386 || code === 389) return 95; // Thunder
-    if (code === 392 || code === 395) return 96; // Thunder + snow
-    if (code >= 350 && code < 400) return 80; // Showers fallback
-    return 3;
 }
 
 async function loadWeather() {
-    if (state.loading) return;
     state.loading = true;
     state.error = null;
-    state.loadingMessage = 'Загружаем погоду...';
     render();
-    let apiResult = null;
-    let lastError = null;
+    let apiResult = null, lastError = null;
     try {
-        state.loadingMessage = 'Подключение к Open-Meteo...';
-        render();
         apiResult = await fetchOpenMeteo(state.city.lat, state.city.lon);
     } catch (e) {
         lastError = e;
-        console.warn('[LOAD] Open-Meteo не сработал:', e.message);
-    }
-    if (!apiResult && state.city.name) {
-        try {
-            state.loadingMessage = 'Пробуем запасной источник...';
-            render();
-            apiResult = await fetchWttrIn(state.city.name);
-        } catch (e) {
-            lastError = e;
-            console.warn('[LOAD] wttr.in тоже не сработал:', e.message);
-        }
-    }
-    if (!apiResult) {
-        try {
-            state.loadingMessage = 'Пробуем OpenWeatherMap...';
-            render();
-            apiResult = await fetchOpenWeather(state.city.lat, state.city.lon);
-        } catch (e) {
-            lastError = e;
-            console.warn('[LOAD] OpenWeatherMap тоже не сработал:', e.message);
-        }
+        try { apiResult = await fetchWttrIn(state.city.name); } catch (e2) { lastError = e2; }
     }
     if (apiResult) {
         state.weather = apiResult.data;
@@ -459,23 +284,20 @@ async function loadWeather() {
         state.isDemo = false;
         state.lastUpdate = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
         setCachedWeather(apiResult.data);
-        console.log('[LOAD] Погода загружена с', apiResult.source);
     } else {
-        const cachedWeather = getCachedWeather();
-        if (cachedWeather) {
-            state.weather = cachedWeather;
-            state.apiSource = 'кэш (ошибка сети)';
+        const cached = getCachedWeather();
+        if (cached) {
+            state.weather = cached;
+            state.apiSource = 'кэш';
             state.isDemo = false;
             state.lastUpdate = 'кэш';
             state.error = 'Не удалось обновить: ' + (lastError?.message || 'нет связи');
-            console.log('[LOAD] Используем кэш');
         } else {
             state.weather = getMockWeather();
             state.apiSource = 'демо';
             state.isDemo = true;
             state.lastUpdate = 'демо';
-            state.error = 'API недоступен: ' + (lastError?.message || 'нет связи');
-            console.error('[LOAD] Демо режим');
+            state.error = 'API недоступен';
         }
     }
     try { localStorage.setItem('weather_city', JSON.stringify(state.city)); } catch (e) {}
@@ -485,10 +307,82 @@ async function loadWeather() {
 
 function render() {
     const el = document.getElementById('content');
+    if (!el) return;
     if (state.tab === 'today') el.innerHTML = renderToday();
     else if (state.tab === 'forecast') el.innerHTML = renderForecast();
-    else if (state.tab === 'cities') el.innerHTML = renderCities();
     else if (state.tab === 'rain') el.innerHTML = renderRainMap();
+    if (state.tab === 'today') bindHourlyScroll();
+    if (state.searchOpen) {
+        const panel = document.getElementById('searchPanel');
+        const loc = document.getElementById('locationBar');
+        if (panel) panel.classList.add('open');
+        if (loc) loc.classList.add('open');
+        const inp = document.getElementById('searchInput');
+        if (inp) {
+            inp.focus();
+            bindSearchInput();
+        }
+    }
+}
+function getHourlySlice(hourly, currentTime) {
+    if (!hourly?.time?.length) return [];
+    let startIdx = 0;
+    if (currentTime) {
+        const idx = hourly.time.findIndex(t => t >= currentTime);
+        startIdx = idx >= 0 ? idx : 0;
+    } else {
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        const todayStr = now.getFullYear() + '-' + pad(now.getMonth()+1) + '-' + pad(now.getDate());
+        const curH = now.getHours();
+        for (let i = 0; i < hourly.time.length; i++) {
+            const t = hourly.time[i];
+            if (t.includes('T')) {
+                const day = t.slice(0, 10);
+                const hour = parseInt(t.slice(11, 13), 10);
+                if (day < todayStr) continue;
+                if (day === todayStr && hour < curH) continue;
+                startIdx = i;
+                break;
+            }
+        }
+    }
+    const items = [];
+    for (let i = startIdx; i < hourly.time.length && items.length < 28; i++) {
+        items.push({
+            time: hourly.time[i],
+            temp: hourly.temperature_2m[i],
+            code: hourly.weather_code[i],
+            vis: hourly.visibility ? hourly.visibility[i] : null
+        });
+    }
+    return items;
+}
+
+function formatHourLabel(timeStr, index) {
+    if (index === 0) return 'Сейчас';
+    if (timeStr.includes('T')) return timeStr.slice(11, 16);
+    const h = parseInt(timeStr, 10);
+    if (!isNaN(h)) return String(h).padStart(2, '0') + ':00';
+    return timeStr;
+}
+
+function renderLocationBlock() {
+    return '<div class="location-wrap">' +
+        '<div class="location' + (state.searchOpen ? ' open' : '') + '" id="locationBar" onclick="toggleSearch(event)">' +
+        '<svg class="pin" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>' +
+        '<span class="location-name">' + escapeHtml(state.city.name) + '</span>' +
+        '<svg class="location-chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>' +
+        '</div>' +
+        '<div class="search-panel' + (state.searchOpen ? ' open' : '') + '" id="searchPanel" onclick="event.stopPropagation()">' +
+        '<div class="search-box">' +
+        '<svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>' +
+        '<input type="text" id="searchInput" placeholder="Введите название города" autocomplete="off">' +
+        '</div>' +
+        '<div class="search-hint">Подходящие города</div>' +
+        '<div id="searchResults"></div>' +
+        '<div class="saved-info"><div class="saved-label">Сохранённый город</div><div class="saved-city">' + escapeHtml(state.city.name) + '</div></div>' +
+        '</div></div>';
 }
 
 function renderToday() {
@@ -496,25 +390,39 @@ function renderToday() {
         return '<div class="center-msg"><div class="spinner"></div><div>' + state.loadingMessage + '</div></div>';
     }
     if (!state.weather) {
-        return '<div class="center-msg"><div class="error-icon">🌧️</div><div class="error-title">Ошибка загрузки</div><div class="error-text">' + (state.error || 'Данные недоступны') + '</div><button class="btn-primary" onclick="loadWeather()">Попробовать снова</button></div>';
+        return '<div class="center-msg"><div style="font-size:40px">🌧️</div><div style="font-weight:700">Ошибка</div><div style="color:#9B8FB8;font-size:13px">' +
+            (state.error || 'Нет данных') + '</div><button class="btn-primary" onclick="loadWeather()">Повторить</button></div>';
     }
     const { current, hourly, daily } = state.weather;
-    const startHour = Math.max(0, hourly.time.findIndex(t => t >= current.time));
     const dateText = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
-    let errorBanner = '';
-    if (state.error && !state.loading) {
-        errorBanner = '<div style="background:#fff3cd;border:1px solid #ffc107;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:13px;color:#856404">⚠️ ' + state.error + '</div>';
-    }
-    return errorBanner + '<div class="header">' +
-        '<div class="profile"><div class="avatar"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>' +
-        '<div class="greeting"><div class="greeting-title">Добро пожаловать</div><div class="greeting-sub">Ваш прогноз на сегодня</div></div></div>' +
-        '<button class="refresh-btn ' + (state.loading ? 'spinning' : '') + '" onclick="loadWeather()"><svg viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button>' +
-        '</div>' +
-        '<div class="location" onclick="openSearch()">' +
-        '<svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>' +
-        '<span class="location-name">' + state.city.name + '</span>' +
-        '<svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>' +
-        '</div>' +
+    const hours = getHourlySlice(hourly, current.time);
+    const visKm = hours[0]?.vis ? Math.round(hours[0].vis / 1000) + ' км' : '—';
+
+    let errorBanner = state.error && !state.loading
+        ? '<div class="error-banner">⚠️ ' + state.error + '</div>' : '';
+
+    let hourlyHtml = hours.map((h, i) =>
+        '<div class="hour-item">' +
+        '<div class="hour-time">' + formatHourLabel(h.time, i) + '</div>' +
+        '<div class="hour-icon">' + weatherSvg(h.code) + '</div>' +
+        '<div class="hour-temp">' + fmtTemp(h.temp) + '</div></div>'
+    ).join('');
+
+    const dailyPreview = daily.time.slice(0, 7).map((d, i) =>
+        '<div class="daily-item">' +
+        '<div class="day-name">' + dayLabel(d, i) + '</div>' +
+        '<div class="day-icon">' + weatherSvg(daily.weather_code[i]) + '</div>' +
+        '<div class="day-desc">' + weatherText(daily.weather_code[i]) + '</div>' +
+        '<div class="day-temps"><span>' + fmtTemp(daily.temperature_2m_max[i]) + '</span><span class="temp-low">' + fmtTemp(daily.temperature_2m_min[i]) + '</span></div></div>'
+    ).join('');
+
+    return errorBanner +
+        '<div class="header">' +
+        '<div><div class="greeting-title">Добро пожаловать</div><div class="greeting-sub">Ваш прогноз на сегодня</div></div>' +
+        '<button class="refresh-btn' + (state.loading ? ' spinning' : '') + '" onclick="loadWeather()">' +
+        '<svg viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>' +
+        '</button></div>' +
+        renderLocationBlock() +
         '<div class="hero">' +
         '<div class="hero-date">Сегодня, ' + dateText + '</div>' +
         '<div class="hero-icon">' + weatherSvg(current.weather_code) + '</div>' +
@@ -522,431 +430,300 @@ function renderToday() {
         '<div class="hero-condition">' + weatherText(current.weather_code) + '</div>' +
         '<div class="hero-range">Ощущается как ' + fmtTemp(current.apparent_temperature) + ' · ветер ' + Math.round(current.wind_speed_10m) + ' м/с</div>' +
         '<div class="hero-details">' +
-        '<div class="hero-detail"><div class="hero-detail-value">' + Math.round(current.relative_humidity_2m) + '%</div><div class="hero-detail-label">Влажность</div></div>' +
-        '<div class="hero-detail"><div class="hero-detail-value">' + (hourly.visibility[startHour] ? Math.round(hourly.visibility[startHour] / 1000) + ' км' : '—') + '</div><div class="hero-detail-label">Видимость</div></div>' +
-        '<div class="hero-detail"><div class="hero-detail-value">' + fmtTemp(daily.temperature_2m_max[0]) + '</div><div class="hero-detail-label">Максимум</div></div>' +
+        '<div><div class="hero-detail-value">' + Math.round(current.relative_humidity_2m) + '%</div><div class="hero-detail-label">Влажность</div></div>' +
+        '<div><div class="hero-detail-value">' + visKm + '</div><div class="hero-detail-label">Видимость</div></div>' +
+        '<div><div class="hero-detail-value">' + fmtTemp(daily.temperature_2m_max[0]) + '</div><div class="hero-detail-label">Максимум</div></div>' +
         '</div></div>' +
         '<div class="section-title">Почасовой прогноз</div>' +
-        '<div class="hourly">' + [0, 1, 2, 3, 4].map(i => {
-            const pos = startHour + i;
-            const time = i === 0 ? 'Сейчас' : (hourly.time[pos]?.slice(11, 16) || '—');
-            return '<div class="hour-item"><div class="hour-time">' + time + '</div><div class="hour-icon">' + weatherSvg(hourly.weather_code[pos] ?? 0) + '</div><div class="hour-temp">' + fmtTemp(hourly.temperature_2m[pos]) + '</div></div>';
-        }).join('') +
+        '<div class="hourly-wrap">' +
+        '<button type="button" class="hourly-btn left" id="hourlyBtnLeft" onclick="scrollHourly(-1)" aria-label="Назад">' +
+        '<svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>' +
+        '<div class="hourly" id="hourlyScroll">' + hourlyHtml + '</div>' +
+        '<button type="button" class="hourly-btn right" id="hourlyBtnRight" onclick="scrollHourly(1)" aria-label="Вперёд">' +
+        '<svg viewBox="0 0 24 24"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg></button>' +
         '</div>' +
         '<div class="section-title">На 7 дней</div>' +
-        '<div class="daily-list">' +
-        daily.time.map((d, i) => '<div class="daily-item"><div class="day-name">' + dayLabel(d, i) + '</div><div class="day-icon">' + weatherSvg(daily.weather_code[i]) + '</div><div class="day-desc">' + weatherText(daily.weather_code[i]) + '</div><div class="day-temps"><span>' + fmtTemp(daily.temperature_2m_max[i]) + '</span><span class="temp-low">' + fmtTemp(daily.temperature_2m_min[i]) + '</span></div></div>').join('') +
-        '</div>' +
+        '<div class="daily-list">' + dailyPreview + '</div>' +
         '<div class="status">' + getStatusDot() + state.apiSource + ' · Обновлено: ' + (state.lastUpdate || '—') + '</div>';
 }
 
 function renderForecast() {
     if (state.loading && !state.weather) {
-        return '<div class="center-msg"><div class="spinner"></div><div>' + state.loadingMessage + '</div></div>';
+        return '<div class="center-msg"><div class="spinner"></div><div>Загрузка...</div></div>';
     }
-    if (!state.weather) {
-        return '<div class="center-msg"><div class="error-icon">☁️</div><div class="error-title">Прогноз для ' + state.city.name + '</div><div class="error-text">Данные ещё не загружены</div><button class="btn-primary" onclick="loadWeather()">Обновить</button></div>';
-    }
+    if (!state.weather) return '<div class="center-msg">Нет данных</div>';
+
     const { daily } = state.weather;
-    const maxPrecip = Math.max(...(daily.precipitation_probability_max?.slice(0, 5) || [0]));
-    const maxWind = Math.round(Math.max(...(daily.wind_speed_10m_max?.slice(0, 5) || [0])));
-    const minTemp = Math.min(...(daily.temperature_2m_min?.slice(0, 5) || [0]));
-    let errorBanner = '';
-    if (state.error && !state.loading) {
-        errorBanner = '<div style="background:#fff3cd;border:1px solid #ffc107;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:13px;color:#856404">⚠️ ' + state.error + '</div>';
-    }
-    return errorBanner + '<div style="padding:12px 0;font-size:20px;font-weight:700">Прогноз</div>' +
-        '<div style="display:flex;align-items:center;gap:8px;padding:8px 0;color:#6940A2;font-weight:600"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:#6940A2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span>' + state.city.name + '</span></div>' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0 12px"><div style="font-size:18px;font-weight:700">На 7 дней</div><div style="font-size:13px;color:#554B68">' + (daily.time[0] ? new Date(daily.time[0] + 'T12:00:00').toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }) : '') + '</div></div>' +
-        '<div class="daily-list">' +
-        daily.time.map((d, i) => '<div class="daily-item"><div class="day-name">' + dayLabel(d, i) + '</div><div class="day-icon">' + weatherSvg(daily.weather_code[i]) + '</div><div class="day-desc">' + weatherText(daily.weather_code[i]) + '</div><div class="day-temps"><span>' + fmtTemp(daily.temperature_2m_max[i]) + '</span><span class="temp-low">' + fmtTemp(daily.temperature_2m_min[i]) + '</span></div></div>').join('') +
+    const maxPrecip = Math.max(...(daily.precipitation_probability_max || [0]));
+    const maxWind = Math.round(Math.max(...(daily.wind_speed_10m_max || [0])));
+    const minTemp = Math.min(...(daily.temperature_2m_min || [0]));
+
+    let listHtml = '';
+    daily.time.forEach((d, i) => {
+        const isExp = state.expandedDay === i;
+        listHtml +=
+            '<div class="daily-item clickable' + (isExp ? ' expanded' : '') + '" onclick="toggleDayDetail(' + i + ')">' +
+            '<div class="day-name">' + dayLabel(d, i) + '</div>' +
+            '<div class="day-icon">' + weatherSvg(daily.weather_code[i]) + '</div>' +
+            '<div class="day-desc">' + weatherText(daily.weather_code[i]) + '</div>' +
+            '<div class="day-temps"><span>' + fmtTemp(daily.temperature_2m_max[i]) + '</span><span class="temp-low">' + fmtTemp(daily.temperature_2m_min[i]) + '</span></div>' +
+            '<svg class="day-chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>' +
+            '</div>' +
+            '<div class="day-details' + (isExp ? ' open' : '') + '">' +
+            '<div class="day-details-grid">' +
+            '<div><div class="day-detail-label">Макс.</div><div class="day-detail-value">' + fmtTemp(daily.temperature_2m_max[i]) + '</div></div>' +
+            '<div><div class="day-detail-label">Мин.</div><div class="day-detail-value">' + fmtTemp(daily.temperature_2m_min[i]) + '</div></div>' +
+            '<div><div class="day-detail-label">Осадки</div><div class="day-detail-value">' + Math.round(daily.precipitation_probability_max[i] || 0) + '%</div></div>' +
+            '<div><div class="day-detail-label">Ветер</div><div class="day-detail-value">' + Math.round(daily.wind_speed_10m_max[i] || 0) + ' м/с</div></div>' +
+            '<div><div class="day-detail-label">Состояние</div><div class="day-detail-value">' + weatherText(daily.weather_code[i]) + '</div></div>' +
+            '</div></div>';
+    });
+
+    return '<div class="forecast-layout">' +
+        '<div class="forecast-left">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">' +
+        '<div style="font-size:18px;font-weight:700;color:#F0EAF8">На 7 дней</div>' +
+        '<div style="font-size:12px;color:#8B7FA8">' +
+        (daily.time[0] ? new Date(daily.time[0] + 'T12:00:00').toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }) : '') +
+        '</div></div>' +
+        '<div class="daily-list">' + listHtml + '</div>' +
         '</div>' +
-        '<div class="section-title">Условия на неделе</div>' +
-        '<div class="daily-list">' +
-        '<div class="daily-item"><div class="day-desc" style="flex:1">Вероятность осадков</div><div class="day-temps">до ' + Math.round(maxPrecip) + '%</div></div>' +
-        '<div class="daily-item"><div class="day-desc" style="flex:1">Максимальный ветер</div><div class="day-temps">' + maxWind + ' м/с</div></div>' +
-        '<div class="daily-item"><div class="day-desc" style="flex:1">Мин. температура</div><div class="day-temps">' + fmtTemp(minTemp) + '</div></div>' +
+        '<div>' +
+        '<div class="section-title" style="margin-top:0">Условия на неделе</div>' +
+        '<div class="conditions-card">' +
+        '<div class="cond-row"><span class="cond-label">Вероятность осадков</span><span class="cond-value">до ' + Math.round(maxPrecip) + '%</span></div>' +
+        '<div class="cond-row"><span class="cond-label">Максимальный ветер</span><span class="cond-value">' + maxWind + ' м/с</span></div>' +
+        '<div class="cond-row"><span class="cond-label">Мин. температура</span><span class="cond-value">' + fmtTemp(minTemp) + '</span></div>' +
         '</div>' +
-        '<div class="status">' + getStatusDot() + state.apiSource + ' · Обновлено: ' + (state.lastUpdate || '—') + '</div>';
+        '<div class="status" style="margin-top:18px">' + getStatusDot() + state.apiSource + ' · Обновлено: ' + (state.lastUpdate || '—') + '</div>' +
+        '</div></div>';
 }
 
-function renderCities() {
-    const cities = JSON.parse(localStorage.getItem('saved_cities') || '[]');
-    const defaultCities = [
-        { name: 'Санкт-Петербург', country: 'Россия', lat: 59.93, lon: 30.33 },
-        { name: 'Москва', country: 'Россия', lat: 55.75, lon: 37.62 },
-        { name: 'Казань', country: 'Россия', lat: 55.79, lon: 49.11 },
-        { name: 'Новосибирск', country: 'Россия', lat: 55.04, lon: 82.93 },
-        { name: 'Екатеринбург', country: 'Россия', lat: 56.84, lon: 60.60 },
-        { name: 'Калининград', country: 'Россия', lat: 54.71, lon: 20.45 }
-    ];
-    const list = cities.length ? cities : defaultCities;
-    return '<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0"><div style="font-size:20px;font-weight:700;flex:1">Города</div><button class="refresh-btn" onclick="openSearch()" style="background:#E8E2F4"><svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:#6940A2"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button></div>' +
-        '<div class="daily-list">' +
-        list.map(c => {
-            const isCurrent = c.name === state.city.name;
-            const temp = isCurrent && state.weather ? fmtTemp(state.weather.current.temperature_2m) : '';
-            return '<div class="daily-item" style="cursor:pointer" onclick="selectCity(\'' + c.name.replace(/'/g, "\\'") + '\', ' + c.lat + ', ' + c.lon + ', \'' + (c.country || '').replace(/'/g, "\\'") + '\')"><svg viewBox="0 0 24 24" style="width:26px;height:26px;fill:#527EBA"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg><div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:600;color:#29213A">' + c.name + '</div><div style="font-size:13px;color:#554B68">' + (isCurrent ? 'Текущий город' : c.country) + '</div></div>' + (temp ? '<div style="font-size:18px;font-weight:600">' + temp + '</div>' : '') + '</div>';
-        }).join('') +
-        '</div><div class="status">Нажмите на город, чтобы выбрать его</div>';
+function toggleDayDetail(i) {
+    state.expandedDay = state.expandedDay === i ? null : i;
+    render();
 }
+window.toggleDayDetail = toggleDayDetail;
 
+/* Map */
 let rainMapInstance = null;
-let rainRadarLayer = null;
-let rainApiData = null;
-let rainMapFrames = [];
-let rainAnimationPos = 0;
-let rainAnimTimer = null;
 let currentWeatherLayer = null;
 let activeLayerType = 'precipitation';
 
+const LAYER_ICONS = {
+    temperature: '<svg viewBox="0 0 24 24"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>',
+    precipitation: '<svg viewBox="0 0 24 24"><path d="M6 14.5a4.5 4.5 0 0 1 8.5-2A3 3 0 0 1 15.5 18H7a3 3 0 0 1-1-5.85"/><path d="M9 19v2M12 18.5v2.5M15 19v2"/></svg>',
+    wind: '<svg viewBox="0 0 24 24"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>',
+    pressure: '<svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16l4-8 4 4 5-7"/></svg>'
+};
+
 function renderRainMap() {
-    if (!state.weather) {
-        return '<div class="center-msg"><div class="spinner"></div><div>' + state.loadingMessage + '</div></div>';
-    }
+    if (!state.weather) return '<div class="center-msg"><div class="spinner"></div></div>';
     const d = state.weather.daily;
     const p = d.precipitation_probability_max || [];
     const max = Math.max(...p, 1);
-    let html = '<div class="rain-map-container">';
-    html += '<div class="rain-map-title">Карта погоды</div>';
-    html += '<div class="rain-map-city"><span>' + state.city.name + '</span></div>';
-    html += '<div class="rain-map-controls" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:8px">';
-    html += '<div class="layer-buttons">';
-    const layerButtons = [
-        { id: 'temperature', icon: '🌡️', label: 'Температура' },
-        { id: 'precipitation', icon: '🌧️', label: 'Осадки' },
-        { id: 'wind', icon: '💨', label: 'Ветер' },
-        { id: 'pressure', icon: '📊', label: 'Давление' }
-    ];
-    layerButtons.forEach(btn => {
-        const isActive = btn.id === activeLayerType ? ' active' : '';
-        html += '<button class="layer-btn' + isActive + '" data-type="' + btn.id + '" onclick="switchWeatherLayer(\'' + btn.id + '\')">';
-        html += '<span class="btn-icon">' + btn.icon + '</span>';
-        html += '<span>' + btn.label + '</span>';
-        html += '</button>';
+
+    let html = '<div class="rain-map-title">Карта погоды</div>' +
+        '<div class="rain-map-city">' + escapeHtml(state.city.name) + '</div>' +
+        '<div class="layer-buttons">';
+    [
+        { id: 'temperature', label: 'Температура' },
+        { id: 'precipitation', label: 'Осадки' },
+        { id: 'wind', label: 'Ветер' },
+        { id: 'pressure', label: 'Давление' }
+    ].forEach(btn => {
+        html += '<button class="layer-btn' + (btn.id === activeLayerType ? ' active' : '') +
+            '" data-type="' + btn.id + '" onclick="switchWeatherLayer(\'' + btn.id + '\')">' +
+            LAYER_ICONS[btn.id] + '<span>' + btn.label + '</span></button>';
     });
-    html += '</div>';
-    
-    html += '<div id="rainMap" class="rain-map"></div>';
-    html += '<div class="section-title">Вероятность осадков</div>';
-    html += '<div class="daily-list">';
+    html += '</div><div id="rainMap" class="rain-map"></div>';
+    html += '<div class="section-title">Вероятность осадков</div><div class="daily-list">';
     p.slice(0, 7).forEach((v, i) => {
         const w = Math.round((v / max) * 100);
         html += '<div class="daily-item">' +
-                '<div class="day-name">' + dayLabel(d.time[i], i) + '</div>' +
-                '<div class="rain-bar-container"><div class="rain-bar" style="width:' + w + '%"></div></div>' +
-                '<div class="rain-value">' + Math.round(v) + '%</div>' +
-                '</div>';
+            '<div class="day-name">' + dayLabel(d.time[i], i) + '</div>' +
+            '<div class="rain-bar-container"><div class="rain-bar" style="width:' + w + '%"></div></div>' +
+            '<div class="rain-value">' + Math.round(v) + '%</div></div>';
     });
-    html += '</div></div>';
-    html += '<div class="status">' + getStatusDot() + state.apiSource + ' · Обновлено: ' + (state.lastUpdate || '—') + '</div>';
-    setTimeout(initRainMap, 80);
+    html += '</div><div class="status">' + getStatusDot() + state.apiSource + ' · Обновлено: ' + (state.lastUpdate || '—') + '</div>';
+    setTimeout(initRainMap, 50);
     return html;
 }
+
 function switchWeatherLayer(type) {
     activeLayerType = type;
-    if (rainMapInstance) {
-        loadWeatherLayer(type);
-    }
-
-    render();
+    document.querySelectorAll('.layer-btn').forEach(b => b.classList.toggle('active', b.dataset.type === type));
+    if (rainMapInstance) loadWeatherLayer(type).catch(e => console.warn(e));
 }
 window.switchWeatherLayer = switchWeatherLayer;
-function loadLeaflet(callback) {
-    if (typeof L !== 'undefined') {
-        callback();
-        return;
-    }
-    if (window._leafletLoading) {
-        window._leafletLoading.push(callback);
-        return;
-    }
-    window._leafletLoading = [callback];
+
+function loadLeaflet(cb) {
+    if (typeof L !== 'undefined') { cb(); return; }
+    if (window._leafletLoading) { window._leafletLoading.push(cb); return; }
+    window._leafletLoading = [cb];
     const css = document.createElement('link');
     css.rel = 'stylesheet';
     css.href = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';
     document.head.appendChild(css);
-    const script = document.createElement('script');
-    script.src = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';
-    script.onload = function() {
-        const cbs = window._leafletLoading || [];
-        window._leafletLoading = null;
-        cbs.forEach(cb => cb());
-    };
-    script.onerror = function() {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';
+    s.onload = () => { const cbs = window._leafletLoading || []; window._leafletLoading = null; cbs.forEach(c => c()); };
+    s.onerror = () => {
         window._leafletLoading = null;
         const el = document.getElementById('rainMap');
-        if (el) el.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#554B68;font-size:14px;padding:16px;text-align:center">Не удалось загрузить карту</div>';
+        if (el) el.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#8B7FA8;font-size:13px">Не удалось загрузить карту</div>';
     };
-    document.head.appendChild(script);
+    document.head.appendChild(s);
 }
 
 function initRainMap() {
     const el = document.getElementById('rainMap');
     if (!el) return;
+
     if (typeof L === 'undefined') {
-        el.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#554B68;font-size:14px">Загрузка карты...</div>';
-        loadLeaflet(function() { initRainMap(); });
+        el.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#8B7FA8;font-size:13px">Загрузка карты...</div>';
+        loadLeaflet(() => initRainMap());
         return;
     }
+
     if (rainMapInstance) {
         try { rainMapInstance.remove(); } catch (e) {}
         rainMapInstance = null;
-        rainRadarLayer = null;
+        currentWeatherLayer = null;
     }
-    const lat = state.city.lat || 59.93;
-    const lon = state.city.lon || 30.33;
-    
+
+    const lat = Number(state.city.lat);
+    const lon = Number(state.city.lon);
+    const safeLat = Number.isFinite(lat) ? lat : 59.93;
+    const safeLon = Number.isFinite(lon) ? lon : 30.33;
+
     rainMapInstance = L.map('rainMap', {
         zoomControl: true,
         attributionControl: false,
         maxZoom: 12
-    }).setView([60, 90], 4);
-   
-    L.tileLayer('https://core-renderer-tiles.maps.yandex.net/tiles?l=map&x={x}&y={y}&z={z}&scale=2&lang=ru_RU', {
-        attribution: '© Яндекс',
-        maxZoom: 12
-    }).addTo(rainMapInstance);
-    L.marker([lat, lon]).addTo(rainMapInstance).bindPopup(state.city.name).openPopup();
-    loadWeatherLayer(activeLayerType);
-}
+    }).setView([safeLat, safeLon], 7);
 
-function loadWeatherLayer(type) {
-    const API_KEY = 'c1b63715d2e89b52206b332f25ffa38e';
-    
-    // Удаляем старый слой
-    if (currentWeatherLayer) {
-        rainMapInstance.removeLayer(currentWeatherLayer);
-        currentWeatherLayer = null;
-    }
-    
-    const layerUrls = {
-        temperature: 'https://tile.openweathermap.org/map/temp_new/{z}/{x}/{y}.png?appid=' + API_KEY,
-        precipitation: 'https://tile.openweathermap.org/map/precipitation_new/{z}/{x}/{y}.png?appid=' + API_KEY,
-        wind: 'https://tile.openweathermap.org/map/wind_new/{z}/{x}/{y}.png?appid=' + API_KEY,
-        pressure: 'https://tile.openweathermap.org/map/pressure_new/{z}/{x}/{y}.png?appid=' + API_KEY
-    };
-    
-    const layerNames = {
-        temperature: 'Температура',
-        precipitation: 'Осадки',
-        wind: 'Ветер',
-        pressure: 'Давление'
-    };
-    
-    currentWeatherLayer = L.tileLayer(layerUrls[type], {
-        opacity: 0.7,
-        maxZoom: 18,
-        zIndex: 10,
-        attribution: '© OpenWeatherMap'
-    });
-    
-    currentWeatherLayer.addTo(rainMapInstance);
-    
-    const ts = document.getElementById('rainTimestamp');
-    if (ts) ts.textContent = layerNames[type] + ' · ' + new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-    
-    console.log('[RAIN] Загружен слой:', layerNames[type]);
-}
-
-
-function loadRainViewerData() {
-    loadWeatherLayer(activeLayerType);
-}function loadWeatherLayer(type) {
-    const API_KEY = 'c1b63715d2e89b52206b332f25ffa38e';
-    
-    
-    if (currentWeatherLayer) {
-        rainMapInstance.removeLayer(currentWeatherLayer);
-        currentWeatherLayer = null;
-    }
-    
-    const layerUrls = {
-        temperature: 'https://tile.openweathermap.org/map/temp_new/{z}/{x}/{y}.png?appid=' + API_KEY,
-        precipitation: 'https://tile.openweathermap.org/map/precipitation_new/{z}/{x}/{y}.png?appid=' + API_KEY,
-        wind: 'https://tile.openweathermap.org/map/wind_new/{z}/{x}/{y}.png?appid=' + API_KEY,
-        pressure: 'https://tile.openweathermap.org/map/pressure_new/{z}/{x}/{y}.png?appid=' + API_KEY
-    };
-    
-    const layerNames = {
-        temperature: 'Температура',
-        precipitation: 'Осадки',
-        wind: 'Ветер',
-        pressure: 'Давление'
-    };
-    
-    currentWeatherLayer = L.tileLayer(layerUrls[type], {
-        opacity: 0.7,
-        maxZoom: 18,
-        zIndex: 10,
-        attribution: '© OpenWeatherMap'
-    });
-    
-    currentWeatherLayer.addTo(rainMapInstance);
-    
-    const ts = document.getElementById('rainTimestamp');
-    if (ts) ts.textContent = layerNames[type] + ' · ' + new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-    
-    console.log('[RAIN] Загружен слой:', layerNames[type]);
-}
-
-
-function loadWeatherLayer(type) {
-    const API_KEY = 'c1b63715d2e89b52206b332f25ffa38e';
-    
-    if (currentWeatherLayer) {
-        rainMapInstance.removeLayer(currentWeatherLayer);
-        currentWeatherLayer = null;
-    }
-    
-    const oldLegend = document.getElementById('mapLegend');
-    if (oldLegend) oldLegend.remove();
-    
-    const layerUrls = {
-        temperature: 'https://tile.openweathermap.org/map/temp_new/{z}/{x}/{y}.png?appid=' + API_KEY,
-        precipitation: 'https://tile.openweathermap.org/map/precipitation/{z}/{x}/{y}.png?appid=' + API_KEY,
-        wind: 'https://tile.openweathermap.org/map/wind_new/{z}/{x}/{y}.png?appid=' + API_KEY,
-        pressure: 'https://tile.openweathermap.org/map/pressure_new/{z}/{x}/{y}.png?appid=' + API_KEY
-    };
-    
-    const legends = {
-        temperature: {
-            title: 'Температура (°C)',
-            colorClass: 'legend-temp',
-            labels: ['-30°', '-15°', '0°', '15°', '30°', '45°']
-        },
-        precipitation: {
-            title: 'Осадки (мм)',
-            colorClass: 'legend-precip',
-            labels: ['0', '1', '5', '10', '20', '50+']
-        },
-        wind: {
-            title: 'Ветер (м/с)',
-            colorClass: 'legend-wind',
-            labels: ['0', '5', '10', '15', '20', '30+']
-        },
-        pressure: {
-            title: 'Давление (гПа)',
-            colorClass: 'legend-pressure',
-            labels: ['960', '980', '1000', '1013', '1030', '1050+']
+    L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+        {
+            maxZoom: 16,
+            attribution: '© Esri'
         }
-    };
-    
-    currentWeatherLayer = L.tileLayer(layerUrls[type], {
-        opacity: 0.8,
-        maxZoom: 18,
-        zIndex: 10,
-        attribution: '© OpenWeatherMap'
-    });
-    
-    currentWeatherLayer.addTo(rainMapInstance);
-    
-    const legendData = legends[type];
-    const legendDiv = document.createElement('div');
-    legendDiv.id = 'mapLegend';
-    legendDiv.className = 'map-legend ' + legendData.colorClass;
-    
-    let html = '<div class="map-legend-title">' + legendData.title + '</div>';
-    for (let i = 0; i < legendData.labels.length; i++) {
-        html += '<div class="map-legend-row">';
-        html += '<div class="map-legend-color color-' + (i + 1) + '"></div>';
-        html += '<span>' + legendData.labels[i] + '</span>';
-        html += '</div>';
-    }
-    
-    legendDiv.innerHTML = html;
-    document.getElementById('rainMap').appendChild(legendDiv);
-    
-    const ts = document.getElementById('rainTimestamp');
-    if (ts) ts.textContent = legendData.title + ' · ' + new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-    
-    console.log('[RAIN] Загружен слой:', legendData.title);
-}
+    ).addTo(rainMapInstance);
 
+    L.marker([safeLat, safeLon])
+        .addTo(rainMapInstance)
+        .bindPopup(state.city.name || '')
+        .openPopup();
 
-function loadRainViewerData() {
     loadWeatherLayer(activeLayerType);
+
+    setTimeout(() => {
+        if (rainMapInstance) {
+            rainMapInstance.invalidateSize();
+            rainMapInstance.setView([safeLat, safeLon], 7);
+        }
+    }, 200);
 }
 
-function showRainFrame(pos) {
-    const tsEl = document.getElementById('rainTimestamp');
-    if (tsEl) {
-        tsEl.textContent = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+async function loadWeatherLayer(type) {
+    if (!rainMapInstance) return;
+
+    if (currentWeatherLayer) {
+        try { rainMapInstance.removeLayer(currentWeatherLayer); } catch (e) {}
+        currentWeatherLayer = null;
     }
-}
+    const old = document.getElementById('mapLegend');
+    if (old) old.remove();
 
-function rainMapPrev() {
-    if (rainAnimTimer) { clearTimeout(rainAnimTimer); rainAnimTimer = null; const b = document.getElementById('rainPlayBtn'); if (b) b.textContent = '▶'; }
-    showRainFrame(rainAnimationPos - 1);
-}
+    const API_KEY = 'c1b63715d2e89b52206b332f25ffa38e';
 
-function rainMapNext() {
-    if (rainAnimTimer) { clearTimeout(rainAnimTimer); rainAnimTimer = null; const b = document.getElementById('rainPlayBtn'); if (b) b.textContent = '▶'; }
-    showRainFrame(rainAnimationPos + 1);
-}
+    function addLegend(title, cls, labels) {
+        const div = document.createElement('div');
+        div.id = 'mapLegend';
+        div.className = 'map-legend ' + cls;
+        let h = '<div class="map-legend-title">' + title + '</div>';
+        labels.forEach((lab, i) => {
+            h += '<div class="map-legend-row"><div class="map-legend-color color-' + (i + 1) + '"></div><span>' + lab + '</span></div>';
+        });
+        div.innerHTML = h;
+        const mapEl = document.getElementById('rainMap');
+        if (mapEl) mapEl.appendChild(div);
+    }
 
-function rainMapPlayStop() {
-    const btn = document.getElementById('rainPlayBtn');
-    if (rainAnimTimer) {
-        clearTimeout(rainAnimTimer);
-        rainAnimTimer = null;
-        if (btn) btn.textContent = '▶';
+    if (type === 'precipitation') {
+        try {
+            const r = await fetch('https://api.rainviewer.com/public/weather-maps.json');
+            const data = await r.json();
+            const frames = (data.radar && data.radar.past) ? data.radar.past : [];
+            const last = frames.length ? frames[frames.length - 1] : null;
+            if (last && last.path) {
+                const host = data.host || 'https://tilecache.rainviewer.com';
+                const url = host + last.path + '/256/{z}/{x}/{y}/2/1_1.png';
+                currentWeatherLayer = L.tileLayer(url, {
+                    opacity: 0.75,
+                    maxZoom: 12,
+                    zIndex: 10
+                });
+                currentWeatherLayer.addTo(rainMapInstance);
+                addLegend('Осадки (радар)', 'legend-precip', ['слабо', '', 'умеренно', '', 'сильно', '']);
+                return;
+            }
+        } catch (e) {
+            console.warn('RainViewer fail', e);
+        }
+
+        currentWeatherLayer = L.tileLayer(
+            'https://tile.openweathermap.org/map/precipitation_new/{z}/{x}/{y}.png?appid=' + API_KEY,
+            { opacity: 0.75, maxZoom: 12, zIndex: 10 }
+        );
+        currentWeatherLayer.addTo(rainMapInstance);
+        addLegend('Осадки (мм)', 'legend-precip', ['0', '1', '5', '10', '20', '50+']);
         return;
     }
-    if (btn) btn.textContent = '⏸';
-    function step() {
-        showRainFrame(rainAnimationPos + 1);
-        rainAnimTimer = setTimeout(step, 700);
-    }
-    step();
+
+    const urls = {
+        temperature: 'https://tile.openweathermap.org/map/temp_new/{z}/{x}/{y}.png?appid=' + API_KEY,
+        wind:        'https://tile.openweathermap.org/map/wind_new/{z}/{x}/{y}.png?appid=' + API_KEY,
+        pressure:    'https://tile.openweathermap.org/map/pressure_new/{z}/{x}/{y}.png?appid=' + API_KEY
+    };
+    const legends = {
+        temperature: { title: 'Температура (°C)', cls: 'legend-temp', labels: ['-30°', '-15°', '0°', '15°', '30°', '45°'] },
+        wind:        { title: 'Ветер (м/с)', cls: 'legend-wind', labels: ['0', '5', '10', '15', '20', '30+'] },
+        pressure:    { title: 'Давление (гПа)', cls: 'legend-pressure', labels: ['960', '980', '1000', '1013', '1030', '1050+'] }
+    };
+
+    currentWeatherLayer = L.tileLayer(urls[type] || urls.temperature, {
+        opacity: 0.72, maxZoom: 12, zIndex: 10
+    });
+    currentWeatherLayer.addTo(rainMapInstance);
+
+    const ld = legends[type] || legends.temperature;
+    addLegend(ld.title, ld.cls, ld.labels);
 }
 
-window.rainMapPrev = rainMapPrev;
-window.rainMapNext = rainMapNext;
-window.rainMapPlayStop = rainMapPlayStop;
-
-
 function getStatusDot() {
-    if (state.isDemo) return '<span class="demo-dot"></span>';
-    return '<span class="live-dot"></span>';
+    return state.isDemo ? '<span class="demo-dot"></span>' : '<span class="live-dot"></span>';
 }
 
 function weatherText(code) {
     const map = {
-        0: 'Ясно',
-        1: 'Преимущественно ясно',
-        2: 'Переменная облачность',
-        3: 'Пасмурно',
-        45: 'Туман',
-        48: 'Иней',
-        51: 'Лёгкая морось',
-        53: 'Морось',
-        55: 'Сильная морось',
-        56: 'Ледяная морось',
-        57: 'Сильная ледяная морось',
-        61: 'Слабый дождь',
-        63: 'Дождь',
-        65: 'Сильный дождь',
-        66: 'Ледяной дождь',
-        67: 'Сильный ледяной дождь',
-        71: 'Слабый снег',
-        73: 'Снег',
-        75: 'Сильный снег',
-        77: 'Снежные зёрна',
-        80: 'Лёгкий ливень',
-        81: 'Ливень',
-        82: 'Сильный ливень',
-        85: 'Снегопад',
-        86: 'Сильный снегопад',
-        95: 'Гроза',
-        96: 'Гроза с градом',
-        99: 'Сильная гроза с градом'
+        0: 'Ясно', 1: 'Преимущественно ясно', 2: 'Переменная облачность', 3: 'Пасмурно',
+        45: 'Туман', 48: 'Иней',
+        51: 'Лёгкая морось', 53: 'Морось', 55: 'Сильная морось',
+        56: 'Ледяная морось', 57: 'Сильная ледяная морось',
+        61: 'Слабый дождь', 63: 'Дождь', 65: 'Сильный дождь',
+        66: 'Ледяной дождь', 67: 'Сильный ледяной дождь',
+        71: 'Слабый снег', 73: 'Снег', 75: 'Сильный снег', 77: 'Снежные зёрна',
+        80: 'Лёгкий ливень', 81: 'Ливень', 82: 'Сильный ливень',
+        85: 'Снегопад', 86: 'Сильный снегопад',
+        95: 'Гроза', 96: 'Гроза с градом', 99: 'Сильная гроза с градом'
     };
     return map[code] || 'Неизвестно';
 }
 
 function fmtTemp(v) {
-    if (v == null) return '—';
+    if (v == null || isNaN(v)) return '—';
     const r = Math.round(v);
     return (r < 0 ? '−' + Math.abs(r) : r > 0 ? '+' + r : '0') + '°';
 }
@@ -959,85 +736,149 @@ function dayLabel(dateStr, i) {
         .replace(/^./, c => c.toUpperCase());
 }
 
-function switchTab(tab) {
-    if (state.tab === 'rain' && tab !== 'rain') {
-        if (typeof rainAnimTimer !== 'undefined' && rainAnimTimer) {
-            clearTimeout(rainAnimTimer);
-            rainAnimTimer = null;
-        }
-        if (typeof rainMapInstance !== 'undefined' && rainMapInstance) {
-            try { rainMapInstance.remove(); } catch (e) {}
-            rainMapInstance = null;
-            rainRadarLayer = null;
-        }
-    }
-    state.tab = tab;
-    document.querySelectorAll('.tab-item').forEach(el => {
-        el.classList.toggle('active', el.dataset.tab === tab);
-    });
-    render();
+function escapeHtml(s) {
+    if (!s) return '';
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-let searchTimer;
-const searchInput = document.getElementById('searchInput');
-const searchResults = document.getElementById('searchResults');
 
-if (searchInput) {
-    searchInput.addEventListener('input', (e) => {
+function scrollHourly(dir) {
+    const sc = document.getElementById('hourlyScroll');
+    if (!sc) return;
+    const dx = (dir > 0 ? 1 : -1) * Math.min(240, Math.max(160, sc.clientWidth * 0.7));
+    const start = sc.scrollLeft;
+    const maxScroll = Math.max(0, sc.scrollWidth - sc.clientWidth);
+    const target = Math.max(0, Math.min(maxScroll, start + dx));
+    const dist = target - start;
+    if (Math.abs(dist) < 1) return;
+    const duration = 360;
+    const t0 = performance.now();
+    function step(now) {
+        const p = Math.min(1, (now - t0) / duration);
+        const e = 1 - Math.pow(1 - p, 3);
+        sc.scrollLeft = start + dist * e;
+        if (p < 1) requestAnimationFrame(step);
+        else updateHourlyBtns();
+    }
+    requestAnimationFrame(step);
+}
+window.scrollHourly = scrollHourly;
+
+function updateHourlyBtns() {
+    const sc = document.getElementById('hourlyScroll');
+    const left = document.getElementById('hourlyBtnLeft');
+    const right = document.getElementById('hourlyBtnRight');
+    if (!sc) return;
+    const max = Math.max(0, sc.scrollWidth - sc.clientWidth);
+    if (left) left.classList.toggle('hidden', sc.scrollLeft <= 8);
+    if (right) right.classList.toggle('hidden', max <= 8 || sc.scrollLeft >= max - 8);
+}
+
+function bindHourlyScroll() {
+    const sc = document.getElementById('hourlyScroll');
+    if (!sc) return;
+    sc.onscroll = updateHourlyBtns;
+    requestAnimationFrame(updateHourlyBtns);
+}
+
+function switchTab(tab) {
+    try {
+        if (state.tab === 'rain' && tab !== 'rain' && rainMapInstance) {
+            try { rainMapInstance.remove(); } catch (e) {}
+            rainMapInstance = null;
+            currentWeatherLayer = null;
+        }
+        state.tab = tab || 'today';
+        state.expandedDay = null;
+        state.searchOpen = false;
+        document.querySelectorAll('.tab-item').forEach(el => {
+            el.classList.toggle('active', el.dataset.tab === state.tab);
+        });
+        render();
+    } catch (err) {
+        console.error('[TAB]', err);
+    }
+}
+
+let searchTimer = null;
+
+function toggleSearch(e) {
+    if (e) e.stopPropagation();
+    state.searchOpen = !state.searchOpen;
+    const panel = document.getElementById('searchPanel');
+    const loc = document.getElementById('locationBar');
+    if (panel) panel.classList.toggle('open', state.searchOpen);
+    if (loc) loc.classList.toggle('open', state.searchOpen);
+    if (state.searchOpen) {
+        const inp = document.getElementById('searchInput');
+        if (inp) {
+            inp.value = '';
+            const res = document.getElementById('searchResults');
+            if (res) res.innerHTML = '';
+            setTimeout(() => { inp.focus(); bindSearchInput(); }, 50);
+        }
+    }
+}
+
+function bindSearchInput() {
+    const inp = document.getElementById('searchInput');
+    if (!inp || inp._bound) return;
+    inp._bound = true;
+    inp.addEventListener('input', (e) => {
         clearTimeout(searchTimer);
         const q = e.target.value.trim();
-        if (q.length < 2) { searchResults.innerHTML = ''; return; }
+        const res = document.getElementById('searchResults');
+        if (!res) return;
+        if (q.length < 2) { res.innerHTML = ''; return; }
         searchTimer = setTimeout(async () => {
             try {
-                const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=8&language=ru&format=json`;
-                const r = await fetch(url);
+                const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=8&language=ru&format=json`);
                 const data = await r.json();
                 const results = data.results || [];
                 if (!results.length) {
-                    searchResults.innerHTML = '<div style="padding:16px;text-align:center;color:#554B68;font-size:14px">Города не найдены</div>';
+                    res.innerHTML = '<div style="padding:12px;text-align:center;color:#8B7FA8;font-size:13px">Города не найдены</div>';
                     return;
                 }
-                searchResults.innerHTML = results.map(c => '<div class="city-result" onclick="selectCity(\'' + c.name.replace(/'/g, "\\'") + '\', ' + c.latitude + ', ' + c.longitude + ', \'' + (c.country || '').replace(/'/g, "\\'") + '\')"><div><div class="city-result-name">' + c.name + '</div><div class="city-result-sub">' + [c.admin1, c.country].filter(Boolean).join(' · ') + '</div></div><svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></div>').join('');
-            } catch (e) {
-                searchResults.innerHTML = '<div style="padding:16px;text-align:center;color:#554B68">Ошибка поиска</div>';
+                res.innerHTML = results.map(c =>
+                    '<div class="city-result" onclick="selectCity(\'' +
+                    c.name.replace(/'/g, "\\'") + '\', ' + c.latitude + ', ' + c.longitude + ', \'' +
+                    (c.country || '').replace(/'/g, "\\'") + '\')">' +
+                    '<div><div class="city-result-name">' + escapeHtml(c.name) + '</div>' +
+                    '<div class="city-result-sub">' + [c.admin1, c.country].filter(Boolean).map(escapeHtml).join(' · ') + '</div></div>' +
+                    '<svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></div>'
+                ).join('');
+            } catch (err) {
+                res.innerHTML = '<div style="padding:12px;text-align:center;color:#8B7FA8">Ошибка поиска</div>';
             }
-        }, 300);
+        }, 280);
     });
 }
 
 function selectCity(name, lat, lon, country) {
     state.city = { name, lat, lon, country };
+    state.searchOpen = false;
     try { localStorage.setItem('weather_city', JSON.stringify(state.city)); } catch (e) {}
-    closeSearch();
     loadWeather();
 }
 
-function openSearch() {
-    document.getElementById('searchModal').classList.add('active');
-    document.getElementById('savedCity').textContent = state.city.name;
-    searchInput.value = '';
-    searchResults.innerHTML = '';
-    setTimeout(() => searchInput.focus(), 100);
-}
-
-function closeSearch() {
-    document.getElementById('searchModal').classList.remove('active');
-}
-
-if (document.getElementById('searchModal')) {
-    document.getElementById('searchModal').addEventListener('click', (e) => {
-        if (e.target.id === 'searchModal') closeSearch();
-    });
-}
+document.addEventListener('click', (e) => {
+    if (!state.searchOpen) return;
+    const wrap = document.querySelector('.location-wrap');
+    if (wrap && !wrap.contains(e.target)) {
+        state.searchOpen = false;
+        const panel = document.getElementById('searchPanel');
+        const loc = document.getElementById('locationBar');
+        if (panel) panel.classList.remove('open');
+        if (loc) loc.classList.remove('open');
+    }
+});
 
 window.switchTab = switchTab;
-window.openSearch = openSearch;
-window.closeSearch = closeSearch;
+window.toggleSearch = toggleSearch;
 window.selectCity = selectCity;
 window.loadWeather = loadWeather;
 
 let updateInterval;
-
 function startAutoUpdate() {
     clearInterval(updateInterval);
     updateInterval = setInterval(() => {
@@ -1045,53 +886,34 @@ function startAutoUpdate() {
         if (!state.loading && state.tab === 'today') loadWeather();
     }, 5 * 60 * 1000);
 }
-
 document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-        clearInterval(updateInterval);
-    } else {
-        startAutoUpdate();
-        if (!state.loading) loadWeather();
-    }
+    if (document.hidden) clearInterval(updateInterval);
+    else { startAutoUpdate(); if (!state.loading) loadWeather(); }
 });
-
 startAutoUpdate();
 initApp();
 
 async function initApp() {
-    const cachedWeather = getCachedWeather();
-    if (cachedWeather) {
-        state.weather = cachedWeather;
+    const cached = getCachedWeather();
+    if (cached) {
+        state.weather = cached;
         state.loading = false;
         state.apiSource = 'кэш';
         state.lastUpdate = 'кэш';
     }
-
-    const savedCity = localStorage.getItem('weather_city');
-    if (savedCity) {
-        try {
-            state.city = JSON.parse(savedCity);
-        } catch (e) {}
+    const saved = localStorage.getItem('weather_city');
+    if (saved) {
+        try { state.city = JSON.parse(saved); } catch (e) {}
     }
-
     render();
-    if (!savedCity) {
-        const geoCity = await getCityByIP();
-
-        if (geoCity) {
-            if (geoCity.name === 'Моё местоположение') {
-                state.city = geoCity;
-                try { localStorage.setItem('weather_city', JSON.stringify(state.city)); } catch (e) {}
-            } 
-            else {
-                console.log('[GEO] IP дал неточный город, предлагаем выбрать вручную');
-                setTimeout(() => openSearch(), 400);
-            }
-        } else {
-            setTimeout(() => openSearch(), 400);
+    if (!saved) {
+        const geo = await getCityByIP();
+        if (geo) {
+            state.city = geo;
+            try { localStorage.setItem('weather_city', JSON.stringify(state.city)); } catch (e) {}
+            render();
         }
     }
-
     state.loading = false;
     await loadWeather();
 }
