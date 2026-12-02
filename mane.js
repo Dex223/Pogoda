@@ -665,14 +665,27 @@ function bindSearchInput() {
         if (q.length < 2) { res.innerHTML = ''; return; }
         searchTimer = setTimeout(async () => {
             try {
-                const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=8&language=ru&format=json`);
-                const data = await r.json();
-                const results = data.results || [];
+                const query = q.normalize('NFC');
+                const urls = [
+                    'https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(query) + '&count=10&language=ru&format=json',
+                    'https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(query) + '&count=10&language=en&format=json'
+                ];
+                const responses = await Promise.all(urls.map(u => fetch(u).then(r => r.json()).catch(() => ({ results: [] }))));
+                const seen = new Set();
+                const results = [];
+                responses.forEach(data => {
+                    (data.results || []).forEach(c => {
+                        const key = (Math.round(c.latitude * 100) / 100) + ',' + (Math.round(c.longitude * 100) / 100);
+                        if (seen.has(key)) return;
+                        seen.add(key);
+                        results.push(c);
+                    });
+                });
                 if (!results.length) {
                     res.innerHTML = '<div style="padding:12px;text-align:center;color:#8B7FA8;font-size:13px">Города не найдены</div>';
                     return;
                 }
-                res.innerHTML = results.map(c =>
+                res.innerHTML = results.slice(0, 10).map(c =>
                     '<div class="city-result" onclick="selectCity(\'' +
                     c.name.replace(/'/g, "\\'") + '\', ' + c.latitude + ', ' + c.longitude + ', \'' +
                     (c.country || '').replace(/'/g, "\\'") + '\')">' +
